@@ -1,0 +1,116 @@
+# lamprey-grid .gitignore
+# started this at like 11pm, it's now 2am, Kowalski if you push the dosage csvs again I will lose it
+
+# ------ python ------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# venv hell
+venv/
+.venv/
+env/
+ENV/
+.env
+.env.local
+.env.*.local
+# also this one that Marcus keeps making for some reason
+env_backup/
+
+# ------ secrets (DO NOT COMMIT — yes this means you, ticket LG-114) ------
+secrets.json
+secrets.yaml
+config/local_secrets.*
+*.key
+*.pem
+credentials/
+.aws/
+aws_credentials.txt
+# there was an incident. we don't talk about it.
+stripe_keys_REAL.txt
+api_keys.txt
+keys_DO_NOT_COMMIT.env
+
+# ------ the GLFC lampricide data (серьёзно, не коммить это) ------
+# these CSVs have unapproved TFM dosage trials from St. Marys River, Sept 2025
+# if the feds pull this repo we are cooked. COOKED.
+data/dosage_trials/
+data/field_logs/raw/
+data/field_logs/processed/
+lamprey_counts_unofficial*.csv
+tfm_application_*.csv
+# TODO: ask Britta if we need to gitcrypt these instead of just ignoring them
+barrier_ops_*.xlsx
+trawl_data_EMBARGOED/
+
+# ------ 11 GB of TF checkpoints that should NOT be here (see CR-2291) ------
+# how did this even happen. how.
+checkpoints/
+*.ckpt
+*.ckpt.index
+*.ckpt.meta
+*.ckpt.data-*
+saved_model/
+tf_logs/
+logs/tensorboard/
+runs/
+# pytorch too because apparently we're doing both now?? nobody told me
+*.pt
+*.pth
+lightning_logs/
+
+# ------ jupyter ------
+.ipynb_checkpoints/
+*.ipynb
+# 除了这个，Kowalski的笔记本不能删
+# actually no, ignore all of them, we use scripts like adults
+!notebooks/approved/
+
+# ------ IDE garbage ------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------ misc project stuff ------
+*.log
+*.tmp
+*.bak
+tmp/
+temp/
+scratch/
+# blocked since March 14 — JIRA-8827 — some kind of flask debug dump
+flask_session/
+instance/
+*.sqlite
+*.db
+
+# output artifacts we keep regenerating
+output/reports/draft_*
+output/reports/final_*
+# wait, do we want to keep the final ones? ask Dmitri — TODO
+output/maps/rendered/
+compliance_forms/autofilled/
+
+# ------ why is this 200mb ------
+*.csv.gz
+data/external/
+# пока не трогай это
